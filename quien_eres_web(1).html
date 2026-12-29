@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿QUIÉN ERES?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#100d1b;color:#f8f5ff}
+main{max-width:760px;margin:auto;padding:28px 18px}header{text-align:center;padding:30px 0}
+h1{font-size:clamp(2.5rem,10vw,4.5rem);margin:0;color:#d9a4ff;letter-spacing:2px}
+header p{color:#c8bdd7}.panel{background:#211832;border:1px solid #51356d;border-radius:18px;padding:22px;margin:18px 0}
+button{background:#c46cff;color:#160d20;border:0;border-radius:12px;padding:13px 18px;font-weight:bold;font-size:1rem;cursor:pointer;margin:6px 0}
+.option{display:block;width:100%;text-align:left;background:#342448;color:white;border:1px solid #684b83}
+.option:hover{background:#4b3062}.muted{color:#c9bdd6}.hidden{display:none}.progress{height:7px;background:#39264c;border-radius:10px;margin:15px 0}.bar{height:7px;background:#d26cff;border-radius:10px;width:0}
+</style>
+</head>
+<body>
+<main>
+<header><h1>¿QUIÉN ERES?</h1><p>Descubre qué papel tienes en tu grupo de amigos.</p></header>
+<section class="panel" id="intro"><h2>¿Qué personaje eres en tu grupo?</h2><p class="muted">Responde 7 preguntas y descubre tu resultado. No hay respuestas correctas… por suerte.</p><button onclick="start()">EMPEZAR TEST</button></section>
+<section class="panel hidden" id="quiz"><div class="muted" id="count"></div><div class="progress"><div class="bar" id="bar"></div></div><h2 id="question"></h2><div id="answers"></div></section>
+<section class="panel hidden" id="result"><h2>Tu resultado:</h2><h1 id="outcome" style="font-size:2.5rem"></h1><p id="desc"></p><button onclick="share()">COMPARTIR RESULTADO</button><button onclick="location.reload()">VOLVER A JUGAR</button></section>
+<section class="panel"><h2>Próximamente</h2><p>¿Qué personaje de anime eres?</p><p>¿Qué aura tienes?</p><p>¿Qué personaje de terror serías?</p></section>
+</main>
+<script>
+const qs=[
+["Cuando tu grupo no sabe qué hacer, tú…",["Organizo el plan","Hago reír a todos","Me quedo observando","Propongo algo caótico"]],
+["En una discusión, normalmente…",["Intento resolverla","Suelto un chiste para bajar tensión","Escucho antes de hablar","Le echo más leña sin querer"]],
+["Tu energía en una reunión es…",["Líder","Payaso oficial","Misteriosa","Impredecible"]],
+["Si alguien necesita ayuda…",["Me pongo al frente","Lo animo como puedo","Le doy consejos en privado","Voy, aunque improvise"]],
+["¿Qué te dicen tus amigos?",["Que mando mucho","Que soy un meme","Que soy difícil de leer","Que estoy loco"]],
+["En un juego de equipo tú…",["Hago la estrategia","Me divierto y troleo","Analizo todo","Hago jugadas inesperadas"]],
+["Elige una frase:",["Vamos, yo me encargo","No puedo tomarme esto en serio","No digo mucho, pero me doy cuenta","¿Y si hacemos algo absurdo?"]]
+];
+let i=0,scores=[0,0,0,0];
+function start(){document.getElementById('intro').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');show()}
+function show(){document.getElementById('count').textContent=`Pregunta ${i+1} de ${qs.length}`;document.getElementById('bar').style.width=((i)/qs.length*100)+'%';document.getElementById('question').textContent=qs[i][0];let a=document.getElementById('answers');a.innerHTML='';qs[i][1].forEach((v,n)=>{let b=document.createElement('button');b.className='option';b.textContent=v;b.onclick=()=>{scores[n]++;i++;i<qs.length?show():finish()};a.appendChild(b)})}
+function finish(){document.getElementById('quiz').classList.add('hidden');document.getElementById('result').classList.remove('hidden');let n=scores.indexOf(Math.max(...scores));let names=['EL LÍDER','EL JOKER','EL MISTERIO','EL CAOS'];let desc=['Tomas iniciativa y ayudas a que el grupo avance. A veces te toca organizar hasta el desastre.','Eres quien pone el humor y hace que los momentos aburridos no existan.','Observas más de lo que dices y tienes tu propio mundo. Tus amigos saben que pueden contar contigo.','Contigo nunca se sabe qué ocurrirá. Improvisas y conviertes cualquier plan en una anécdota.'];document.getElementById('outcome').textContent=names[n];document.getElementById('desc').textContent=desc[n]}
+function share(){let t='Mi resultado en ¿QUIÉN ERES?: '+document.getElementById('outcome').textContent+' 😎';if(navigator.share)navigator.share({title:'¿QUIÉN ERES?',text:t});else navigator.clipboard.writeText(t).then(()=>alert('Resultado copiado'))}
+</script>
+</body>
+</html>
